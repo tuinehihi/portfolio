@@ -150,8 +150,10 @@ h3{color:white;font-size:32px;margin:8px 0}
 #drone{aspect-ratio:1.44;touch-action:none;cursor:grab;transition:none}
 #drone:focus-visible{outline-offset:-4px}
 #drone:active{cursor:grabbing}
-.camera,#reset-view{position:absolute;top:4px;font:13px/44px "Segoe UI",sans-serif;color:#d8ccaf}
-.camera{left:5%;pointer-events:none}
+#expand-flight,#reset-view{position:absolute;top:4px;font:13px/44px "Segoe UI",sans-serif;color:#d8ccaf}
+#expand-flight{left:2%;border:0;color:var(--gold);gap:6px;padding:0 8px;z-index:2}
+#expand-flight svg{width:17px;height:17px}
+#expand-flight,#reset-view{font-size:13px}
 .pilot button{width:auto;border-radius:30px;font:14px "Segoe UI",sans-serif;padding:0 16px}
 #reset-view{right:2%;border:0;color:var(--gold)}
 .instruments{border-block:1px solid #d4b27338;padding:12px 5%;background:#15130e}
@@ -212,27 +214,28 @@ kbd.held{background:var(--gold);color:#111}
 /* Keep the sticks within thumb reach, clear of the camera.
    Đặt hai cần trong tầm ngón cái, tách khỏi vùng xoay camera. */
 .sticks,.touch-help{display:none}
+.stick-group{display:grid;justify-items:center;gap:7px;color:#e9d6ae;font-size:13px}
+.stick{
+  width:clamp(112px,32vw,148px);aspect-ratio:1;position:relative;
+  border:1px solid #dcb26699;border-radius:50%;touch-action:none;
+  -webkit-touch-callout:none;cursor:grab;
+  background:linear-gradient(#e9c47e55,#e9c47e55) center/1px 100% no-repeat,
+    linear-gradient(#e9c47e55,#e9c47e55) center/100% 1px no-repeat,
+    radial-gradient(circle,#332613 0%,#18150f 45%,#967544 46%,#141312 47%,#0b0a09 68%,#45341d 70%);
+}
+.stick i{
+  position:absolute;inset:32%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 35% 24%,#ffe7af,#bf8941 64%,#765025);
+  border:1px solid #ffdf94;box-shadow:0 2px 12px #0009;transition:transform .13s ease-out;
+}
+.stick.active{border-color:var(--gold);cursor:grabbing}
+.stick.active i{transition:none;box-shadow:0 0 17px #f7b64d66}
+
 @media (any-pointer:coarse),(max-width:760px){
   .pilot{display:flex;flex-direction:column}
   .pilot .keys{display:none}
   .touch-help{display:block}
   .sticks{display:flex;justify-content:space-around;gap:4px;padding:14px 0;user-select:none;-webkit-user-select:none}
-  .stick-group{display:grid;justify-items:center;gap:7px;color:#e9d6ae;font-size:13px}
-  .stick{
-    width:clamp(112px,32vw,148px);aspect-ratio:1;position:relative;
-    border:1px solid #dcb26699;border-radius:50%;touch-action:none;
-    -webkit-touch-callout:none;cursor:grab;
-    background:linear-gradient(#e9c47e55,#e9c47e55) center/1px 100% no-repeat,
-      linear-gradient(#e9c47e55,#e9c47e55) center/100% 1px no-repeat,
-      radial-gradient(circle,#332613 0%,#18150f 45%,#967544 46%,#141312 47%,#0b0a09 68%,#45341d 70%);
-  }
-  .stick i{
-    position:absolute;inset:32%;border-radius:50%;pointer-events:none;
-    background:radial-gradient(circle at 35% 24%,#ffe7af,#bf8941 64%,#765025);
-    border:1px solid #ffdf94;box-shadow:0 2px 12px #0009;transition:transform .13s ease-out;
-  }
-  .stick.active{border-color:var(--gold);cursor:grabbing}
-  .stick.active i{transition:none;box-shadow:0 0 17px #f7b64d66}
   .pilot>.commands{order:1}
   .pilot>.instruments{order:2}
   .pilot>.controls{order:3}
@@ -248,4 +251,93 @@ kbd.held{background:var(--gold);color:#111}
   .stick{width:min(18vw,138px)}
   .pilot>.commands,.pilot>.instruments,.pilot>.controls{grid-column:1/-1}
   .pilot>.commands{padding:8px 10%}
+}
+
+/* Flight HUD — keep the centre free for the aircraft.
+   Bảng bay — chừa vùng giữa cho drone và thao tác xoay camera. */
+html.flying,html.flying body{overflow:hidden;overscroll-behavior:none}
+.pilot.immersive{
+  --left:max(12px,env(safe-area-inset-left));
+  --right:max(12px,env(safe-area-inset-right));
+  --top:max(8px,env(safe-area-inset-top));
+  --bottom:max(10px,env(safe-area-inset-bottom));
+  position:fixed;inset:0;z-index:100;display:block;width:100%;max-width:none;
+  height:100%;height:100dvh;border:0;border-radius:0;user-select:none;
+  -webkit-user-select:none;touch-action:none;color:#fff1ce;
+}
+.immersive .viewport{position:absolute;inset:0}
+.immersive #drone{width:100%;height:100%;aspect-ratio:auto}
+.immersive #expand-flight{
+  top:var(--top);left:auto;right:var(--right);border:1px solid #edce8777;
+  background:#100e0bef;padding:0 11px;gap:4px
+}
+.immersive #reset-view,.immersive>.keys,.immersive>.controls,.immersive td canvas{display:none}
+.immersive .instruments{display:contents;pointer-events:none}
+.immersive .instruments>.strip:first-child,.immersive table,.immersive .telemetry{
+  position:absolute;background:#090909dc;border:1px solid #dbb15e52;
+  margin:0;backdrop-filter:blur(4px)
+}
+.immersive .instruments>.strip:first-child{
+  left:var(--left);top:var(--top);width:244px;padding:0 9px;height:27px;
+  border-radius:9px 9px 0 0;border-bottom:0;font-size:12px
+}
+.immersive .instruments strong{letter-spacing:.03em}
+.immersive table{
+  left:var(--left);top:calc(var(--top) + 27px);width:244px;
+  font:13px/17px Consolas,monospace;border-collapse:separate;border-spacing:0;
+  padding:2px 9px 6px;border-radius:0 0 9px 9px
+}
+.immersive th,.immersive th span{font:12px/16px "Segoe UI",sans-serif;display:table-cell;color:#d6c39f}
+.immersive th span{display:inline}
+.immersive th:first-child{width:36%}
+.immersive td,.immersive th{padding:0}
+.immersive .telemetry{
+  top:var(--top);right:calc(var(--right) + 94px);border-radius:9px;
+  padding:7px 12px;gap:16px;text-align:center;font-size:12px
+}
+.immersive .telemetry b{display:block;color:#ffdc91;font-size:15px;line-height:1.25}
+.immersive .telemetry span{min-width:38px}
+.immersive .telemetry span:first-child{min-width:56px}
+.immersive .position{bottom:calc(var(--bottom) + 58px);border-radius:6px}
+.immersive .sticks{
+  position:absolute;inset:auto var(--right) var(--bottom) var(--left);display:flex;
+  justify-content:space-between;align-items:end;padding:0 2vw;pointer-events:none
+}
+.immersive .stick-group{font:13px/1.2 "Segoe UI",sans-serif;text-shadow:0 1px 4px #000}
+.immersive .stick{pointer-events:auto;width:clamp(105px,min(22vw,42dvh),190px);opacity:.93}
+.immersive .commands{
+  position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);
+  padding:0;white-space:nowrap;gap:6px
+}
+.immersive .commands button{background-color:#0c0b09e8;border-color:#d5b77e88}
+@media (max-width:900px),(max-height:500px){
+  .immersive .commands button{padding:0 10px;font-size:13px}
+  .immersive .telemetry{gap:8px;padding:5px 8px}
+  .immersive .telemetry b{font-size:14px}
+  .immersive .position{bottom:calc(var(--bottom) + 47px)}
+}
+@media (orientation:landscape) and (max-width:730px){
+  .immersive .telemetry{right:var(--right);top:calc(var(--top) + 48px);padding:3px 7px}
+  .immersive .stick{width:min(21vw,39dvh)}
+  .immersive .sticks{padding:0}
+}
+@media (orientation:landscape) and (max-height:370px){
+  .immersive .position{display:none}
+  .immersive .stick-group span{display:none}
+}
+@media (orientation:portrait){
+  .immersive .telemetry{right:auto;left:var(--left);top:calc(var(--top) + 90px);width:244px}
+  .immersive .sticks{bottom:calc(var(--bottom) + 55px)}
+  .immersive .stick{width:min(35vw,20dvh,175px)}
+  .immersive .position{top:calc(var(--top) + 143px);bottom:auto}
+  .immersive #drone{position:absolute;top:13%;height:68%}
+}
+@media (max-width:365px){
+  .immersive #expand-flight span{display:none}
+  .immersive #expand-flight{width:44px}
+}
+@media (orientation:portrait) and (max-height:640px){
+  .immersive .position,.immersive .stick-group span{display:none}
+  .immersive #drone{top:21%;height:49%}
+  .immersive .stick{width:min(30vw,18dvh)}
 }

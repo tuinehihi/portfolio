@@ -356,11 +356,70 @@
     frame=previous=0;
     schedule();
   }
+  // Keep one running simulation when switching between inline and fullscreen views.
+  // Giữ nguyên phiên bay khi chuyển giữa giao diện thường và toàn màn hình.
+  const expand=panel.querySelector("#expand-flight");
+  const flightSection=panel.closest(".flight");
+  const hiddenSiblings=[];
+  let inlineVisible=false;
+  function immersive(on){
+    if(panel.classList.contains("immersive")===on)return;
+    clearKeys();
+    drag=null;
+    panel.classList.toggle("immersive",on);
+    document.documentElement.classList.toggle("flying",on);
+    expand.setAttribute("aria-pressed",String(on));
+    expand.setAttribute("aria-label",on?"Thoát toàn màn hình":"Toàn màn hình");
+    expand.querySelector("span").textContent=on?"Thoát":"Toàn màn hình";
+    expand.querySelector("path").setAttribute("d",on?"M6 6l12 12M6 18L18 6":"M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5");
+    if(on){
+      for(let current=panel;current!==document.body;current=current.parentElement){
+        for(const el of current.parentElement.children){
+          if(el===current||el.inert)continue;
+          el.inert=true;
+          hiddenSiblings.push(el);
+        }
+      }
+    }else{
+      for(const el of hiddenSiblings.splice(0))el.inert=false;
+      panel.scrollIntoView({block:"start",behavior:"instant"});
+    }
+    visible=on||inlineVisible;
+    expand.focus({preventScroll:true});
+    refresh();
+  }
+  async function toggleScreen(){
+    if(panel.classList.contains("immersive")){
+      if(document.fullscreenElement===panel){
+        await document.exitFullscreen();
+      }
+      immersive(false);
+      return;
+    }
+    immersive(true);
+    // The fixed layout also works when the browser declines native fullscreen.
+    // Bố cục phủ màn hình vẫn hoạt động khi trình duyệt từ chối chế độ gốc.
+    if(document.fullscreenEnabled && panel.requestFullscreen){
+      try{await panel.requestFullscreen({navigationUI:"hide"});}
+      catch{ return; }
+    }
+  }
+  expand.onclick=toggleScreen;
+  document.addEventListener("fullscreenchange",()=>{
+    if(document.fullscreenElement!==panel)immersive(false);
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape" && !e.repeat && panel.classList.contains("immersive")){
+      e.preventDefault();
+      toggleScreen();
+    }
+  });
   new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;
+    inlineVisible=entry.isIntersecting;
+    visible=inlineVisible||panel.classList.contains("immersive");
     if(!visible)clearKeys();
     refresh();
-  }).observe(panel.closest(".flight"));
+  }).observe(flightSection);
   new ResizeObserver(draw).observe(surface);
   document.addEventListener("visibilitychange",refresh);
   reduced.addEventListener("change",refresh);
