@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -300 600 600" fill="none" stroke="#e5bc72">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#daa143" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#da8333" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r=".8" stroke="none" fill="#ebce8c"/>
+    </pattern>
+    <!-- Reuse the rotor assembly around the central board. / Lặp cụm cánh quạt quanh bo mạch trung tâm. -->
+    <g id="arm">
+      <path d="M-28-28L-142-120L-120-142L-28-46Z" fill="#100f0c"/>
+      <path d="M-45-48L-124-121M-53-45L-128-116M-44-56L-119-125"/>
+      <g transform="translate(-132 -132)">
+        <circle r="107" stroke-dasharray="1 5" stroke-width="4"/>
+        <circle r="100" opacity=".65"/>
+        <circle r="92" opacity=".3"/>
+        <path d="M-98 43A107 107 0 0 1 40-99" stroke-width="3"/>
+        <circle r="23" fill="#171207"/>
+        <circle r="18" stroke-width="5" stroke-dasharray="2 3"/>
+        <circle r="9" fill="#171207"/><circle r="4" fill="#ffe1a3"/>
+      </g>
+    </g>
+  </defs>
+  <circle r="289" fill="url(#halo)" stroke-opacity=".25"/>
+  <circle r="285" fill="url(#grid)" opacity=".34" stroke-dasharray="1 6" stroke-width="6"/>
+  <path d="M-300 0H300M0-300V300" stroke-dasharray="7 6" opacity=".45"/>
+  <use href="#arm"/><use href="#arm" transform="rotate(90)"/>
+  <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(270)"/>
+  <path d="M-32-67H32L53-39V39L32 67H-32L-53 39V-39Z" fill="#151109" stroke-width="2"/>
+  <rect x="-37" y="-45" width="74" height="90" rx="8"/>
+  <rect x="-23" y="-23" width="46" height="46" stroke-dasharray="2 4" stroke-width="8"/>
+  <rect x="-18" y="-18" width="36" height="36" fill="#453218"/>
+  <path d="M-10-87L0-108L10-87L0-92Z" fill="#ffd48a"/>
+  <path d="M53 13H79L110 44H187M-53-13H-79L-110-44H-187"/>
+  <g font-family="Consolas,monospace" font-size="13" letter-spacing="2" stroke="none" fill="#ffdb92" text-anchor="middle">
+    <text y="5">IMU</text><text x="-151" y="-24">ESP32</text><text x="150" y="34">PID</text>
+  </g>
+</svg>

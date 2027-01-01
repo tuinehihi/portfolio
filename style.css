@@ -1,0 +1,210 @@
+:root{--gold:#e9c47e;--line:#ffffff24;color:#f7f4ed;background:#070708;font:16px/1.65 "Segoe UI",Arial,sans-serif;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body,figure,h1,h2,h3{margin:0}
+#top{overflow:clip}
+header,.hero,.block{width:min(86%,1450px);margin:auto}
+header,nav,a,button,.label,.actions,figcaption{display:flex;align-items:center}
+a,button{color:inherit;text-decoration:none;gap:12px;min-height:44px;width:fit-content;transition:.25s}
+a:hover,button:hover,summary:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.5;fill:none}
+.symbols{position:absolute;width:0;height:0}
+.up{transform:rotate(-45deg)}
+.down{transform:rotate(90deg)}
+.back{transform:rotate(180deg)}
+.backUp{transform:rotate(-90deg)}
+header{position:relative;z-index:3;justify-content:space-between;height:98px;border-bottom:1px solid var(--line);font-size:15px;font-weight:500}
+.logo svg{width:62px;height:45px;fill:var(--gold);stroke:none}
+nav{gap:clamp(24px,3.5vw,65px);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;color:#c4c2bf}
+nav a{position:relative}
+nav a:first-child,.label,small,.actions svg,.github{color:var(--gold)}
+nav a:first-child:after{content:"";position:absolute;bottom:-2px;left:50%;width:5px;height:5px;transform:rotate(45deg);background:currentColor}
+.github{border:1px solid #d8b16d88;padding:0 21px;border-radius:30px}
+.github:hover,button:hover{background:#d8b16d1a}
+.menu{display:none}
+.hero{position:relative;isolation:isolate;min-height:max(710px,calc(100svh - 98px));display:flex;align-items:center;padding:60px 0 108px}
+.intro{width:47%}
+.label,.scroll,figcaption,small{font:500 12px/1.6 "Consolas",monospace;letter-spacing:.16em;text-transform:uppercase}
+.label{gap:14px}
+.label:before{content:"";width:45px;height:1px;background:var(--gold)}
+.intro .label:before{display:none}
+.intro .label svg{width:25px;height:25px}
+h1,h2,h3{font-family:"Times New Roman",serif;font-weight:400}
+h1{font-size:clamp(102px,min(11.9vw,18vh),200px);line-height:.86;letter-spacing:-.055em;margin: .17em 0 .26em -.035em}
+em,.primary{background:linear-gradient(118deg,#c3934f,#ffe5a4 36%,#e4b869 73%,#f8dfaa)}
+em{color:transparent;background-clip:text;padding-right:.09em}
+p,article{color:#bbb9b6;font-size:clamp(17px,1.27vw,21px);line-height:1.75}
+.intro p{max-width:min(25em,95%)}
+.actions{margin-top:34px;gap:clamp(20px,2.6vw,48px);font-size:15px;font-weight:500}
+.primary{color:#16110a;font-weight:600;min-height:54px;border-radius:32px;padding:0 26px;gap:20px;font-size:15px}
+.primary:hover{color:black;filter:brightness(1.12);box-shadow:0 0 32px #d2993526}
+.primary svg{color:inherit}
+figure{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.art{position:absolute;top:47%;left:74%;width:min(64vw,101vh,1100px);transform:translate(-50%,-50%)}
+canvas{display:block;width:100%;transition:transform 1s ease-out}
+.sky{position:relative;transition:transform 1s ease-out}
+.sky canvas+canvas{position:absolute;inset:0;aspect-ratio:1;transition:none;mix-blend-mode:screen}
+#motion svg{stroke-width:2.5}
+@media(max-width:355px){figcaption{gap:5px}figcaption span{letter-spacing:.09em;margin-right:3px}}
+figcaption,.scroll{position:absolute;bottom:32px;color:#bdb4a5;font-size:11px}
+figcaption{right:0;pointer-events:auto;gap:10px}
+figcaption span{margin-right:13px;color:var(--gold)}
+button{background:none;border:1px solid #ffffff40;border-radius:50%;width:44px;justify-content:center;cursor:pointer}
+.scroll{gap:16px}
+.scroll i{width:17px;height:27px;border:1px solid #c4a468;border-radius:12px;display:grid;justify-content:center}
+.scroll i:after{content:"";width:2px;height:6px;background:var(--gold);margin-top:5px;border-radius:2px}
+.block{padding:100px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(46px,6vw,104px);letter-spacing:-.04em;line-height:1.12;margin:36px 0}
+.block p{max-width:720px}
+details{border-top:1px solid var(--line);padding:20px 0}
+summary{display:flex;justify-content:space-between;align-items:center;font-size:clamp(20px,2vw,34px);cursor:pointer;min-height:48px}
+summary:after{content:"+";color:var(--gold)}
+details[open] summary:after{content:"−"}
+.flight{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+.flight summary{font-size:clamp(18px,1.55vw,26px)}
+.flight details{padding:9px 0}
+.flight details p,article p{font-size:16px;margin:0 0 18px}
+.flow{margin:52px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:45px 4%}
+article{display:flex;flex-direction:column}
+article details{margin-top:auto;border:none;padding:0}
+article summary{font-size:15px;color:var(--gold);justify-content:start;gap:12px}
+article summary:after{font-size:21px}
+article a{color:var(--gold)}
+summary::-webkit-details-marker{display:none}
+@media(max-width:1080px){.flow{grid-template-columns:repeat(2,1fr)}}
+article{border-top:1px solid var(--line);padding-top:22px;font-size:16px}
+h3{color:white;font-size:32px;margin:8px 0}
+@media(max-width:1000px){
+ header,.hero,.block{width:90%}
+ .intro{width:53%}
+ .actions{gap:18px;font-size:14px}
+ .primary{padding:0 18px;gap:10px;font-size:14px}
+}
+@media(max-width:780px){
+ header{height:74px}
+ .logo svg{width:48px}
+ .github{margin-left:auto;margin-right:12px;padding:0 16px;font-size:14px}
+ .menu{display:flex;border:none}
+ .menu span{width:24px;height:10px;border-block:1px solid}
+ nav{display:none;background:#101011;border:1px solid var(--line);top:100%;width:100%;padding:16px;gap:6px}
+ nav.open{display:flex;flex-direction:column}
+ .hero{display:block;padding:50px 0 0;min-height:0}
+ .intro{width:100%}
+ .label{font-size:11px}
+ h1{font-size:clamp(85px,22vw,124px);margin-bottom:.32em}
+ .intro p{font-size:16px;max-width:460px}
+ .actions{margin-top:24px;flex-wrap:wrap}
+ .primary{min-height:48px}
+ .scroll{display:none}
+ figure{position:relative;height:min(112vw,660px);margin-top:4px}
+ .art{width:min(122vw,760px);top:43%;left:46%}
+ figcaption{bottom:14px}
+ .block{padding:62px 0}
+ .flight,.flow{grid-template-columns:1fr;gap:30px;margin:32px 0}
+}
+@media(max-width:355px){
+ .intro .actions{gap:12px}
+ .intro .actions a{font-size:13px;gap:6px}
+ .intro .primary{padding:0 13px}
+}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}
+ *{transition:none!important}
+}
+@media(forced-colors:active){em{color:CanvasText}}
+
+
+
+.motto{font:italic clamp(24px,2.25vw,40px)/1.2 Georgia,serif;letter-spacing:-.035em;color:#f4d69f}
+.intro p{margin-top:14px}
+.demo{width:100%;display:block;position:relative;overflow:hidden;border-radius:4px;text-align:left;padding:0;margin-bottom:22px;color:var(--gold);border:1px solid #d4b27330;background:radial-gradient(ellipse at 50% 45%,#30231370,transparent 70%),radial-gradient(#bc97552b .8px,transparent 1px) center/15px 15px}
+.demo:hover,.demo:focus-visible{border-color:#e9c47eb0;background-color:#a8792010}
+.demo svg{display:block;width:100%;height:auto;max-height:220px;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.demo text{font:13px Consolas,monospace;fill:#ffe3a5;stroke:none;text-anchor:middle}
+.demo span{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font:14px "Segoe UI",sans-serif;background:#17130efa;border-top:1px solid #d4b27330}
+.demo span:after{content:"→";font-size:20px}
+.demo .lit{stroke:#fff1c5;filter:drop-shadow(0 0 4px #ffc150)}
+.demo .stage{animation:appear .55s ease-out both}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}}
+.demo .pulse{animation:pulse 1.3s ease-out 2;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{from{opacity:1;transform:scale(.25)}to{opacity:0;transform:scale(1.1)}}
+.demo .trace{stroke-dasharray:1;animation:trace 1.5s ease-out both}
+@keyframes trace{from{stroke-dashoffset:1}}
+.demo .bar{animation:voice .68s ease-in-out 4 alternate;transform-origin:50% 50%}
+@keyframes voice{to{transform:scaleY(.25)}}
+.demo .scan{animation:scan 1.6s ease-in-out 2 alternate}
+@keyframes scan{to{transform:translateY(94px)}}
+.demo .vehicle{transition:transform .9s ease-in-out}
+@media(max-width:780px){
+ .motto{font-size:clamp(23px,6.4vw,30px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .demo *{animation:none!important}
+}
+.demo:not(.visible) *{animation-play-state:paused}
+
+/* Flight deck and live readings. / Bảng điều khiển và số đo mô phỏng. */
+.flight{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:5%}
+.pilot{min-width:0;background:#0d0d0e;border:1px solid #d4b27340;border-radius:16px;overflow:hidden}
+.viewport{position:relative;background:radial-gradient(ellipse at 50% 52%,#302313,#090909 75%)}
+#drone{aspect-ratio:1.44;touch-action:none;cursor:grab;transition:none}
+#drone:focus-visible{outline-offset:-4px}
+#drone:active{cursor:grabbing}
+.camera,#reset-view{position:absolute;top:4px;font:13px/44px "Segoe UI",sans-serif;color:#d8ccaf}
+.camera{left:5%;pointer-events:none}
+.pilot button{width:auto;border-radius:30px;font:14px "Segoe UI",sans-serif;padding:0 16px}
+#reset-view{right:2%;border:0;color:var(--gold)}
+.instruments{border-block:1px solid #d4b27338;padding:12px 5%;background:#15130e}
+.strip,.commands{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.strip{font-size:14px;color:#d8d1c5}
+.strip strong{font-weight:500;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+#flight-state:before{content:"";display:inline-block;width:6px;height:6px;background:var(--gold);border-radius:100%;margin:0 8px 2px;box-shadow:0 0 8px #e9c47ea0}
+.pilot table{width:100%;border-collapse:collapse;text-align:right;margin:8px 0 12px;font:15px/1.65 Consolas,monospace;table-layout:fixed}
+.pilot th{font:14px "Segoe UI",sans-serif;color:#cdc6ba}
+.pilot th:first-child{width:34%;text-align:left}
+.pilot th span{color:#b9ab90;font-size:12px}
+.telemetry{border-top:1px solid var(--line);padding-top:10px}
+.telemetry b,.controls output{font:15px Consolas,monospace;color:var(--gold)}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) 54px;align-items:center;gap:0 16px;padding:8px 5%;font-size:14px}
+.controls output{text-align:right}
+.controls input{width:100%;height:44px;margin:0;cursor:pointer;accent-color:var(--gold)}
+.commands{padding:0 5% 18px}
+#power{background:var(--gold);color:#13100b;border:none;font-weight:600}
+@media(max-width:960px){
+ .flight{grid-template-columns:100%;gap:36px}
+ .pilot{max-width:650px;width:100%;justify-self:center}
+}
+@media(max-width:540px){
+ #drone{aspect-ratio:1.1}
+ .pilot button{padding:0 10px;font-size:13px}
+ .strip,.pilot th{font-size:13px}
+ .telemetry b{display:block}
+ .pilot table{font-size:13px}
+ .pilot th span{display:block}
+ .commands{padding-inline:3%;gap:4px}
+}
+.pilot td canvas{height:17px;width:90%;margin:0 0 3px auto}
+
+/* Keyboard controls and attitude response. / Phím bay và đồ thị đáp ứng góc. */
+.flight{align-items:start}
+.keys{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;padding:12px 5%;font-size:14px;color:#ddd2ba}
+kbd{display:inline-block;border:1px solid #e9c47e55;color:var(--gold);border-radius:4px;text-align:center;width:24px;margin-right:3px;font:14px/22px Consolas,monospace}
+kbd.held{background:var(--gold);color:#111}
+.position{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:#090909ca;padding:3px 9px;white-space:nowrap;font:13px Consolas,monospace;color:#ffdf9e;pointer-events:none}
+.tuning{border:1px solid #d4b27340;border-radius:16px;background:#10100f;padding:14px 5%;margin-bottom:28px}
+.tuning select,.tuning button{color:var(--gold);background:#171510;border:1px solid #d4b27366;border-radius:24px;font:14px "Segoe UI",sans-serif;padding:0 14px;min-height:44px;width:auto}
+.tuning button:hover{background:#392b15}
+.tuning .controls,.tuning .commands{padding:8px 0}
+.flight .tuning p{font-size:14px;margin:8px 0;line-height:1.6}
+.legend{display:flex;gap:20px;margin:15px 0 8px;font-size:14px;color:#efc16e}
+.legend span:first-child{color:#9ed8d9}
+.legend b{font:14px Consolas,monospace}
+#response{aspect-ratio:3.28}
+@media(max-width:600px){
+ .keys{font-size:12px}
+ .keys kbd{width:18px;font-size:12px}
+ .tuning button{font-size:13px;padding:0 9px}
+ .tuning .controls{gap:0 8px}
+ .position{font-size:12px}
+ .legend{gap:12px;font-size:13px}
+}

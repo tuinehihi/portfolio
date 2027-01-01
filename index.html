@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>Song Nguyen — AI &amp; Hệ thống nhúng</title>
+  <meta name="description" content="Portfolio của Song Nguyen về điều khiển drone, hệ thống nhúng, embedding và AI cục bộ.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="studio.js"></script>
+  <script defer src="demos.js"></script>
+  <script defer src="drone-renderer.js"></script>
+  <script defer src="flight-model.js"></script>
+  <script defer src="flight.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0"/></symbol>
+  </svg>
+  <div id="top">
+    <header>
+      <a class="logo" href="#top" aria-label="Song Nguyen">
+        <svg viewBox="0 0 76 52" aria-hidden="true"><path d="M38 4H17L5 16l29 20-12 12H1l4-4h16l7-7L0 17 16 1h25ZM27 12l5-5 33 32V5l4-4v48L31 13v10l-4-3Zm0 36V37l4-4v11Z"/><use href="#star" x="44" y="0" width="16" height="16"/></svg>
+      </a>
+      <nav id="nav" aria-label="Chính">
+        <a href="#top" aria-current="location">Tổng quan</a><a href="#research">Nghiên cứu</a><a href="#project">Dự án</a><a href="#about">Về tôi</a>
+      </nav>
+      <a class="github" href="https://github.com/tuinehihi" target="_blank" rel="noopener">GitHub <svg class="up"><use href="#arrow"/></svg></a>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>
+    </header>
+    <main>
+      <section class="hero" aria-label="Tổng quan">
+        <div class="intro">
+          <div class="label"><svg><use href="#star"/></svg> AI &amp; Embedded Systems</div>
+          <h1>Song<br><em>Nguyen</em></h1>
+          <div class="motto" lang="en">From Silicon to Intelligence</div>
+          <p>Tôi lập trình hệ thống nhúng, nghiên cứu điều khiển drone và xây dựng AI cục bộ để xử lý giọng nói và văn bản tiếng Việt.</p>
+          <div class="actions">
+            <a class="primary" href="#project">Khám phá dự án <svg><use href="#arrow"/></svg></a>
+            <a href="#research">Nghiên cứu <svg class="down"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <figure>
+          <div class="art" aria-hidden="true">
+            <div class="sky">
+              <canvas class="field" width="1500" height="1500"></canvas>
+              <canvas class="sculpture" width="1500" height="1500"></canvas>
+              <canvas class="lights"></canvas>
+            </div>
+          </div>
+          <figcaption>
+            <span aria-live="polite">01 &nbsp; / &nbsp; Neural Flux</span>
+            <button aria-label="Hình trước"><svg class="back"><use href="#arrow"/></svg></button>
+            <button id="motion" aria-label="Tạm dừng chuyển động"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+            <button aria-label="Hình tiếp theo"><svg><use href="#arrow"/></svg></button>
+          </figcaption>
+        </figure>
+        <a class="scroll" href="#research"><i></i> Cuộn xuống</a>
+      </section>
+      <section id="research" class="block">
+        <div class="label">01 &nbsp; / &nbsp; Nghiên cứu</div>
+        <h2>Điều khiển <em>quadcopter</em></h2>
+        <div class="flight">
+          <div class="pilot">
+            <div class="viewport">
+              <noscript><img src="flight.svg" width="100%" alt="Quadcopter nhìn từ trên xuống"></noscript>
+              <canvas id="drone" tabindex="0" aria-label="Góc nhìn drone 3D. Kéo hoặc dùng các phím mũi tên để xoay góc nhìn. WASD để bay, R F đổi độ cao, Q E đổi hướng."></canvas>
+              <div class="camera">Kéo để xoay góc nhìn</div>
+              <div class="position">Đông 0 m · Bắc 0 m · 0 m/s</div>
+              <button id="reset-view" aria-label="Đặt lại góc nhìn">Đặt lại góc</button>
+            </div>
+            <div class="keys" aria-label="Phím điều khiển">
+              <span><kbd>W</kbd><kbd>S</kbd> Tiến / lùi</span><span><kbd>A</kbd><kbd>D</kbd> Trái / phải</span>
+              <span><kbd>R</kbd><kbd>F</kbd> Lên / xuống</span><span><kbd>Q</kbd><kbd>E</kbd> Xoay</span>
+            </div>
+            <div class="instruments">
+              <div class="strip"><strong>IMU mô phỏng</strong><span id="flight-state">Trên mặt đất</span></div>
+              <table aria-label="Dữ liệu IMU theo trục thân drone">
+                <thead><tr><th>Trục thân</th><th>X</th><th>Y</th><th>Z</th></tr></thead>
+                <tbody>
+                  <tr><th>Gia tốc <span>m/s²</span></th><td>0.00</td><td>0.00</td><td>9.81</td></tr>
+                  <tr><th>Gyro <span>°/s</span></th><td>0.0</td><td>0.0</td><td>0.0</td></tr>
+                </tbody>
+              </table>
+              <div class="strip telemetry"><span>Độ cao <b>0.00 m</b></span><span>Roll <b>0°</b></span><span>Pitch <b>0°</b></span><span>Yaw <b>0°</b></span></div>
+            </div>
+            <div class="controls">
+              <label for="height">Độ cao</label><input id="height" type="range" min="0" max="3" step="0.1" value="0"><output for="height">0 m</output>
+              <label for="roll">Roll</label><input id="roll" type="range" min="-35" max="35" step="1" value="0"><output for="roll">0°</output>
+              <label for="pitch">Pitch</label><input id="pitch" type="range" min="-35" max="35" step="1" value="0"><output for="pitch">0°</output>
+              <label for="yaw">Yaw</label><input id="yaw" type="range" min="-180" max="180" step="1" value="0"><output for="yaw">0°</output>
+            </div>
+            <div class="commands">
+              <button id="power">Cất cánh</button>
+              <button id="level">Cân bằng</button>
+              <button id="reset-flight">Đặt lại</button>
+            </div>
+          </div>
+          <div>
+            <div class="tuning">
+              <div class="strip"><strong>Đáp ứng PID</strong>
+                <select id="axis" aria-label="Trục trên đồ thị"><option value="roll">Roll</option><option value="pitch">Pitch</option></select>
+              </div>
+              <div class="legend"><span>Góc đặt <b>0°</b></span><span>Góc thực <b>0°</b></span></div>
+              <canvas id="response" width="840" height="256" aria-label="Đồ thị góc đặt và góc thực trong sáu giây mô phỏng gần nhất"></canvas>
+              <div class="controls">
+                <label for="kp">Kp · Tỉ lệ</label><input id="kp" type="range" min="0" max="100" step="1" value="36"><output for="kp">36</output>
+                <label for="ki">Ki · Tích phân</label><input id="ki" type="range" min="0" max="30" step="0.5" value="2"><output for="ki">2</output>
+                <label for="kd">Kd · Vi phân</label><input id="kd" type="range" min="0" max="25" step="0.5" value="9"><output for="kd">9</output>
+              </div>
+              <div class="commands"><button id="step-test">Thử góc 20°</button><button id="defaults">PID mặc định</button></div>
+              <p>Hệ số dùng chung cho Roll và Pitch. Mỗi lần thử, drone bắt đầu ở độ cao 1,5 m. Góc đặt chuyển từ 20° về 0° sau 3 giây.</p>
+            </div>
+            <small>Drone · ESP32 · Nghiên cứu mô phỏng</small>
+            <p>Khi một chiếc drone nghiêng đi, làm sao biết đó là chuyển động thật hay nhiễu do động cơ? Tôi tìm hiểu câu hỏi này từ cảm biến ở tâm máy bay đến phản hồi của bốn động cơ.</p>
+            <details>
+              <summary>Cách điều khiển 3D</summary>
+              <p>Kéo trên hình hoặc dùng phím mũi tên để xoay camera. Nhấn đúp để đặt lại góc nhìn. Drone tự cất cánh khi nhấn WASD. Giữ W/S để tiến/lùi, A/D để bay trái/phải, R/F để lên/xuống và Q/E để đổi hướng.</p>
+              <p>Thả phím để về góc đặt trên thanh trượt. Nhấn Cân bằng để đưa cả Roll và Pitch về 0°. Drone còn trôi theo quán tính. Các trục IMU lần lượt hướng trước, trái và lên.</p>
+            </details>
+            <details open>
+              <summary>01 &nbsp; Cảm biến quán tính</summary>
+              <p>Tôi đọc các nghiên cứu sử dụng MPU6050, MPU6500 và dòng ICM, tập trung vào cách kết hợp gia tốc với vận tốc góc để ước lượng độ nghiêng khi khung máy rung.</p>
+            </details>
+            <details>
+              <summary>02 &nbsp; Điều khiển PID</summary>
+              <p>Tôi quan tâm đến sự đánh đổi giữa tốc độ trở về góc đặt và độ vọt lố. Một cách khảo sát là so sánh các đường đáp ứng khi thay đổi từng hệ số PID trong MATLAB.</p>
+            </details>
+            <details>
+              <summary>03 &nbsp; Mô phỏng bay</summary>
+              <p>Tôi đang tìm hiểu PX4 SITL và Gazebo để mô phỏng những lần thay đổi góc đặt trong cùng điều kiện, trước khi thử nghiệm trên phần cứng.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="project" class="block">
+        <div class="label">02 &nbsp; / &nbsp; Dự án &amp; thử nghiệm</div>
+        <h2>Từ mạch nhúng đến <em>AI</em></h2>
+        <p class="hint">Chọn từng hình để thử tương tác với dữ liệu minh họa.</p>
+        <div class="flow">
+          <article data-demo="box">
+            <small>01 / ESP32 · I²S · SPI</small>
+            <h3>Ting Ting Box</h3>
+            <p>Loa thông báo chuyển khoản. ESP32 nhận dữ liệu giao dịch qua Wi-Fi, hiển thị trên màn hình TFT và phát âm thanh qua I²S.</p>
+            <details><summary>Cấu hình thiết bị</summary><p>Người dùng nhập thông tin Wi-Fi qua trang web do ESP32 phục vụ. Thiết bị lưu cấu hình bằng Preferences để dùng lại khi khởi động.</p></details>
+          </article>
+          <article data-demo="vectors">
+            <small>02 / Embedding · Qwen3</small>
+            <h3>Tìm đúng trang</h3>
+            <p>Tôi viết bộ đánh giá Qwen3-Embedding-0.6B với câu hỏi do người viết và trang đáp án đã xác định. Mỗi truy vấn trả về tám trang gần nhất theo độ tương đồng cosine.</p>
+            <details><summary>Đo chất lượng truy hồi</summary><p>Recall@8 cho biết bao nhiêu câu tìm được trang đúng trong tám kết quả. MRR@8 càng cao khi trang đúng thường xuyên đứng gần đầu danh sách. Độ trễ P95 cho biết ngưỡng thời gian hoàn thành của 95% truy vấn.</p></details>
+          </article>
+          <article data-demo="speech">
+            <small>03 / Âm thanh · ONNX</small>
+            <h3>TextMeeting</h3>
+            <p>Phiên âm tiếng Việt, Nhật và Anh từ micro và âm thanh máy tính. Hai cửa sổ phụ đề cho phép theo dõi lời gốc bên cạnh bản dịch tiếng Việt.</p>
+            <details><summary>Phân biệt người nói</summary><p>Với âm thanh từ máy tính, ứng dụng dùng mô hình ONNX để gắn nhãn người nói khi có đủ dữ liệu. Bản ghi giữ mốc thời gian để người đọc quay lại từng lượt thoại.</p></details>
+          </article>
+          <article data-demo="robot">
+            <small>04 / Arduino · Robot</small>
+            <h3>Điều khiển robot</h3>
+            <p>Trong thử nghiệm với Arduino, tôi tách chuyển động của robot thành năm lệnh cơ bản để kiểm tra từng hướng di chuyển.</p>
+            <details><summary>Chuyển động cơ bản</summary><p>Tiến, lùi, rẽ trái, rẽ phải và dừng được viết thành các hàm riêng. Mỗi hàm xác định trạng thái đầu ra cho một thao tác của robot.</p></details>
+          </article>
+          <article data-demo="rag">
+            <small>05 / RAG · FAISS · llama.cpp</small>
+            <h3>Trợ lý Tri Thức Số</h3>
+            <p>Hỏi đáp trên kho tài liệu tiếng Việt ngay trên máy. Hệ thống kết hợp tìm kiếm từ khóa và vector, rồi kiểm tra từng ý trả lời với đoạn trích gốc.</p>
+            <details><summary>Kiểm chứng nguồn</summary><p>Với câu hỏi nhiều vế, mỗi vế được kiểm tra riêng. Khi thiếu bằng chứng, ứng dụng nêu rõ phần chưa xác định.</p><a href="architecture.html">Xem sơ đồ kiến trúc <svg class="up"><use href="#arrow"/></svg></a></details>
+          </article>
+          <article data-demo="ocr">
+            <small>06 / Tesseract · ProtonX</small>
+            <h3>OCR2docx</h3>
+            <p>Chuyển ảnh quét và PDF thành tài liệu Word có thể chỉnh sửa. Người dùng xem bản gốc cạnh kết quả nhận dạng để rà từng chỗ sai.</p>
+            <details><summary>Xử lý tiếng Việt</summary><p>Tesseract nhận dạng chữ từ ảnh. Mô hình ProtonX cục bộ hỗ trợ sửa chính tả trước khi người dùng đối chiếu trong giao diện WebView2.</p></details>
+          </article>
+        </div>
+      </section>
+      <section id="about" class="block">
+        <div class="label">03 &nbsp; / &nbsp; Về tôi</div>
+        <h2>Song <em>Nguyen</em></h2>
+        <p>Tôi thích những bài toán có thể kiểm tra bằng một thử nghiệm nhỏ. Với drone, tôi muốn thấy đường đáp ứng sau một lần đổi góc. Với embedding, tôi muốn biết trang đúng đứng thứ mấy. Với công cụ phiên âm, tôi muốn người nghe tìm lại được khoảnh khắc một câu nói xuất hiện.</p>
+        <div class="actions"><a href="https://github.com/tuinehihi">GitHub · @tuinehihi <svg class="up"><use href="#arrow"/></svg></a><a href="#top">Về đầu trang <svg class="backUp"><use href="#arrow"/></svg></a></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

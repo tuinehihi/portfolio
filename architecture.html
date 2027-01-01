@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trợ lý Tri Thức Số — Sơ đồ kiến trúc</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main{width:min(90%,940px);margin:5vh auto}
+    a{color:var(--gold)}
+    h1{font-size:clamp(44px,7vw,88px);line-height:1.12;margin:44px 0}
+    ol{list-style:none;padding:0}
+    li{position:relative;border-left:1px solid #e9c47e55;padding:0 0 24px 30px;margin-left:8px}
+    li:last-child{border-color:transparent}
+    li:before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;transform:rotate(45deg);background:var(--gold)}
+    p{margin:6px 0}
+  </style>
+</head>
+<body>
+  <main>
+    <a href="index.html#project">← Về các dự án</a>
+    <h1>Trợ lý <em>Tri Thức Số</em></h1>
+    <ol aria-label="Luồng xử lý tài liệu và truy vấn">
+      <li><small>01 / PDF · OCR</small><h3>Đọc tài liệu</h3><p>Trích xuất lớp chữ hoặc nhận dạng trang quét. Giữ vị trí từng đoạn để người đọc có thể đối chiếu.</p></li>
+      <li><small>02 / SQLite · FAISS</small><h3>Lập chỉ mục</h3><p>Lưu văn bản để tìm theo từ khóa và mã hóa nội dung thành vector để tìm theo nghĩa.</p></li>
+      <li><small>03 / Truy hồi kết hợp</small><h3>Chọn bằng chứng</h3><p>Tách câu hỏi thành từng vế, kết hợp hai cách tìm kiếm và lấy thêm ngữ cảnh từ các mục liên quan.</p></li>
+      <li><small>04 / llama.cpp</small><h3>Trả lời và kiểm chứng</h3><p>Đối chiếu nhận định và số liệu với trích dẫn. Hiển thị tài liệu, trang và đoạn làm căn cứ cho từng ý.</p></li>
+    </ol>
+  </main>
+</body>
+</html>
