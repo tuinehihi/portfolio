@@ -44,6 +44,8 @@
   const chart=tuning.querySelector("canvas").getContext("2d");
   const history=[];
   const held=new Set();
+  const sticks=[...panel.querySelectorAll(".stick")].map(el=>({el,id:null,x:0,y:0}));
+  const [lift,move]=sticks;
   const keys=[...panel.querySelectorAll("kbd")];
   let scenario=null, time=0, sampleTime=0, pending=0;
   const position=panel.querySelector(".position");
@@ -59,14 +61,17 @@
   function schedule() {
     if(!frame && visible && !document.hidden) frame=requestAnimationFrame(tick);
   }
-  function sync(){
-    const [height,roll,pitch,yaw]=inputs.map(input=>input.valueAsNumber);
+  function direction(){
     const key=k=>Number(held.has(k));
-    const lateral=key("d")-key("a"),longitudinal=key("s")-key("w");
-    target.height=height;
-    target.roll=(lateral?25*lateral:roll)*deg;
-    target.pitch=(longitudinal?25*longitudinal:pitch)*deg;
-    target.yaw=yaw*deg;
+    const lateral=move.x || key("d")-key("a");
+    const longitudinal=move.y || key("s")-key("w");
+    target.roll=(lateral?25*lateral:inputs[1].valueAsNumber)*deg;
+    target.pitch=(longitudinal?25*longitudinal:inputs[2].valueAsNumber)*deg;
+  }
+  function sync(){
+    target.height=inputs[0].valueAsNumber;
+    target.yaw=inputs[3].valueAsNumber*deg;
+    direction();
     inputs.forEach((input,i)=>{
       const label=input.value+(i?"°":" m");
       outputs[i].value=label;
@@ -78,6 +83,7 @@
   }
   function clearKeys(){
     held.clear();
+    sticks.forEach(releaseStick);
     sync();
   }
   function level(){
@@ -155,9 +161,66 @@
     if(held.delete(e.key.toLowerCase()))sync();
   });
   window.addEventListener("blur",clearKeys);
-  function keyStep(dt){
-    const climb=Number(held.has("r"))-Number(held.has("f"));
-    const turn=Number(held.has("e"))-Number(held.has("q"));
+  // Capture each thumb separately. The camera keeps its own pointer.
+  // Giữ riêng từng điểm chạm để hai cần và camera không giành điều khiển.
+  function releaseStick(stick){
+    const {el,id}=stick;
+    stick.id=null;
+    stick.x=stick.y=0;
+    el.classList.remove("active");
+    el.firstElementChild.style.transform="";
+    if(id!==null && el.hasPointerCapture(id))el.releasePointerCapture(id);
+  }
+  for(const stick of sticks){
+    const {el}=stick;
+    function steer(e){
+      if(e.pointerId!==stick.id)return;
+      const rect=el.getBoundingClientRect();
+      const radius=rect.width*.32;
+      if(!radius)return;
+      const x=(e.clientX-rect.left-rect.width/2)/radius;
+      const y=(e.clientY-rect.top-rect.height/2)/radius;
+      const length=Math.max(1,Math.hypot(x,y));
+      // Suppress small thumb drift near either centre line.
+      // Lọc lệch nhẹ quanh trục giữa để dễ giữ một hướng.
+      const response=v=>Math.sign(v)*Math.max(0,(Math.abs(v)/length-.1)/.9);
+      stick.x=response(x);
+      stick.y=response(y);
+      el.firstElementChild.style.transform="translate("+x/length*radius+"px,"+y/length*radius+"px)";
+      if(stick===move && (move.x||move.y)){
+        if(!move.started && target.height<1.1){
+          inputs[0].value=1.5;
+          sync();
+        }
+        move.started=true;
+        axis.value=Math.abs(move.y)>Math.abs(move.x)?"pitch":"roll";
+      }
+      direction();
+      schedule();
+    }
+    el.onpointerdown=e=>{
+      if(e.button!==0 || stick.id!==null)return;
+      e.preventDefault();
+      if(scenario)level();
+      stick.id=e.pointerId;
+      stick.started=false;
+      el.setPointerCapture(e.pointerId);
+      el.classList.add("active");
+      steer(e);
+    };
+    el.onpointermove=steer;
+    el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{
+      if(e.pointerId!==stick.id)return;
+      releaseStick(stick);
+      sync();
+    };
+    el.oncontextmenu=e=>e.preventDefault();
+  }
+  window.addEventListener("orientationchange",clearKeys);
+  window.addEventListener("pagehide",clearKeys);
+  function controlStep(dt){
+    const climb=-lift.y || Number(held.has("r"))-Number(held.has("f"));
+    const turn=lift.x || Number(held.has("e"))-Number(held.has("q"));
     if(!climb&&!turn)return;
     if(climb){
       target.height=clamp(target.height+climb*dt*1.5,0,3);
@@ -237,7 +300,7 @@
       scenario=null;
       sync();
     }
-    keyStep(dt);
+    controlStep(dt);
     model.step(dt);
     if(time>=sampleTime){
       history.push([target.roll/deg,state.roll/deg,target.pitch/deg,state.pitch/deg]);
@@ -252,7 +315,7 @@
     const readings=model.imu();
     position.textContent="Đông "+x.toFixed(1)+" m · Bắc "+(-z).toFixed(1)+" m · "+Math.hypot(vx,vz).toFixed(1)+" m/s";
     drawResponse();
-    if(held.size){
+    if(held.size||lift.id!==null){
       outputs[0].value=target.height.toFixed(1)+" m";
       outputs[3].value=Math.round(target.yaw/deg)+"°";
       power.textContent=target.height?"Hạ cánh":"Cất cánh";
@@ -279,7 +342,7 @@
       pending-=1/120;
     }
     draw();
-    const moving=held.size||state.height>0||target.height>0||state.yaw!==target.yaw;
+    const moving=held.size||lift.id!==null||state.height>0||target.height>0||state.yaw!==target.yaw;
     if(now-lastSample>=1000/15){
       report();
       lastSample=now;

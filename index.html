@@ -9,12 +9,12 @@
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=touch1">
   <script defer src="studio.js"></script>
   <script defer src="demos.js"></script>
   <script defer src="drone-renderer.js"></script>
   <script defer src="flight-model.js"></script>
-  <script defer src="flight.js"></script>
+  <script defer src="flight.js?v=touch1"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -73,6 +73,16 @@
               <div class="position">Đông 0 m · Bắc 0 m · 0 m/s</div>
               <button id="reset-view" aria-label="Đặt lại góc nhìn">Đặt lại góc</button>
             </div>
+            <div class="sticks" aria-hidden="true">
+              <div class="stick-group">
+                <div class="stick" id="lift-stick"><i></i></div>
+                <span>Độ cao · Xoay</span>
+              </div>
+              <div class="stick-group">
+                <div class="stick" id="move-stick"><i></i></div>
+                <span>Tiến lùi · Trái phải</span>
+              </div>
+            </div>
             <div class="keys" aria-label="Phím điều khiển">
               <span><kbd>W</kbd><kbd>S</kbd> Tiến / lùi</span><span><kbd>A</kbd><kbd>D</kbd> Trái / phải</span>
               <span><kbd>R</kbd><kbd>F</kbd> Lên / xuống</span><span><kbd>Q</kbd><kbd>E</kbd> Xoay</span>
@@ -119,6 +129,7 @@
             <p>Khi một chiếc drone nghiêng đi, làm sao biết đó là chuyển động thật hay nhiễu do động cơ? Tôi tìm hiểu câu hỏi này từ cảm biến ở tâm máy bay đến phản hồi của bốn động cơ.</p>
             <details>
               <summary>Cách điều khiển 3D</summary>
+              <p class="touch-help">Giữ và kéo hai cần cùng lúc. Cần trái điều chỉnh độ cao theo chiều dọc và xoay mũi theo chiều ngang. Cần phải điều khiển hướng di chuyển và tự cất cánh khi kéo từ mặt đất. Thả cần để trở về góc đặt trên thanh trượt.</p>
               <p>Kéo trên hình hoặc dùng phím mũi tên để xoay camera. Nhấn đúp để đặt lại góc nhìn. Drone tự cất cánh khi nhấn WASD. Giữ W/S để tiến/lùi, A/D để bay trái/phải, R/F để lên/xuống và Q/E để đổi hướng.</p>
               <p>Thả phím để về góc đặt trên thanh trượt. Nhấn Cân bằng để đưa cả Roll và Pitch về 0°. Drone còn trôi theo quán tính. Các trục IMU lần lượt hướng trước, trái và lên.</p>
             </details>

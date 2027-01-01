@@ -208,3 +208,44 @@ kbd.held{background:var(--gold);color:#111}
  .position{font-size:12px}
  .legend{gap:12px;font-size:13px}
 }
+
+/* Keep the sticks within thumb reach, clear of the camera.
+   Đặt hai cần trong tầm ngón cái, tách khỏi vùng xoay camera. */
+.sticks,.touch-help{display:none}
+@media (any-pointer:coarse),(max-width:760px){
+  .pilot{display:flex;flex-direction:column}
+  .pilot .keys{display:none}
+  .touch-help{display:block}
+  .sticks{display:flex;justify-content:space-around;gap:4px;padding:14px 0;user-select:none;-webkit-user-select:none}
+  .stick-group{display:grid;justify-items:center;gap:7px;color:#e9d6ae;font-size:13px}
+  .stick{
+    width:clamp(112px,32vw,148px);aspect-ratio:1;position:relative;
+    border:1px solid #dcb26699;border-radius:50%;touch-action:none;
+    -webkit-touch-callout:none;cursor:grab;
+    background:linear-gradient(#e9c47e55,#e9c47e55) center/1px 100% no-repeat,
+      linear-gradient(#e9c47e55,#e9c47e55) center/100% 1px no-repeat,
+      radial-gradient(circle,#332613 0%,#18150f 45%,#967544 46%,#141312 47%,#0b0a09 68%,#45341d 70%);
+  }
+  .stick i{
+    position:absolute;inset:32%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 35% 24%,#ffe7af,#bf8941 64%,#765025);
+    border:1px solid #ffdf94;box-shadow:0 2px 12px #0009;transition:transform .13s ease-out;
+  }
+  .stick.active{border-color:var(--gold);cursor:grabbing}
+  .stick.active i{transition:none;box-shadow:0 0 17px #f7b64d66}
+  .pilot>.commands{order:1}
+  .pilot>.instruments{order:2}
+  .pilot>.controls{order:3}
+  #drone{aspect-ratio:1.35}
+}
+@media (orientation:landscape) and (max-height:540px) and (any-pointer:coarse){
+  .pilot{display:grid;grid-template-columns:23% 54% 23%;max-width:900px}
+  .pilot>.viewport{grid-column:2;grid-row:1}
+  #drone{height:min(65svh,310px);aspect-ratio:auto}
+  .sticks{display:contents}
+  .stick-group{grid-row:1;align-self:center;font-size:12px;text-align:center}
+  .stick-group:last-child{grid-column:3}
+  .stick{width:min(18vw,138px)}
+  .pilot>.commands,.pilot>.instruments,.pilot>.controls{grid-column:1/-1}
+  .pilot>.commands{padding:8px 10%}
+}
